@@ -352,9 +352,10 @@ A few things you might want to tweak, and where to find them:
   (The map auto-zooms to fit your pins anyway, so this is just what shows
   for a split second before that happens.)
 - **The map tiles** — `js/map.js`, the `L.tileLayer(...)` call. Currently
-  CARTO's free dark basemap, which suits the site's dark theme; swapping in
-  a different free tile provider just means changing that one URL and
-  attribution line.
+  OpenStreetMap's free tiles, which need no API key. They're light by
+  default, so the `.basemap-dark` rule in `css/style.css` darkens them. To use
+  a different tile provider, change that URL and attribution line, and remove
+  `className: "basemap-dark"` if the new tiles are already dark.
 - **The route line color** — the `L.polyline(...)` calls in `js/map.js`.
 - **Real roads vs. straight lines** — `js/route.js` asks the free public
   OSRM service for the actual driving geometry between your stops, so the
