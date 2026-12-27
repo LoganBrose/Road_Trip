@@ -215,6 +215,10 @@ h2 { font-size: 1.15rem; margin: 28px 0 12px; }
   letter-spacing: 0.03em;
 }
 
+/* OpenStreetMap's tiles are light; invert them into a muted dark basemap. This
+   applies to the tile layer only, so pins and route lines keep their colors. */
+.basemap-dark { filter: invert(1) hue-rotate(180deg) saturate(0.4) brightness(0.85) contrast(0.9); }
+
 /* Dark-theme the Leaflet chrome so it matches the rest of the page */
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
   background: var(--surface);

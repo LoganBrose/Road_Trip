@@ -16,13 +16,15 @@
 
   const map = L.map("map").setView([CONFIG.MAP_START_VIEW.lat, CONFIG.MAP_START_VIEW.lng], CONFIG.MAP_START_VIEW.zoom);
 
-  // CARTO's dark basemap rather than standard OpenStreetMap: the site's UI is
-  // dark, and the four status colors read far better against it than against
-  // OSM's beige. Free and key-less, same as OSM's own tiles.
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    subdomains: "abcd",
-    maxZoom: 20,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  // OpenStreetMap's own tiles, which need no API key. (CARTO's dark basemap,
+  // used here before, started requiring one in September 2026.) OSM's tiles are
+  // light, so css/style.css darkens them to suit the site: see .basemap-dark.
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    className: "basemap-dark",
+    maxZoom: 19,
+    // OSM refuses tile requests that don't say which site they come from.
+    referrerPolicy: "strict-origin-when-cross-origin",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   // A failed Photos or Spending tab costs the popups some detail; it must never
